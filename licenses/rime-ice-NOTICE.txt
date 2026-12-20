@@ -1,0 +1,22 @@
+Offline Pinyin character data in lib/pinyin_data.dart
+
+雾凇拼音 (RIME Ice) by iDvel and contributors
+https://github.com/iDvel/rime-ice
+Source file version 2026-08-16, revision a324536f15d62f0f46315c4ee93f58d01d294342
+https://github.com/iDvel/rime-ice/blob/a324536f15d62f0f46315c4ee93f58d01d294342/cn_dicts/8105.dict.yaml
+License GPL-3.0-only, reproduced in rime-ice-GPL-3.0.txt
+
+The upstream file credits the following references
+- 汉语拼音索引/通用规范汉字表
+  https://zh.wiktionary.org/wiki/Appendix:汉语拼音索引/通用规范汉字表
+- 25亿字语料汉字字频表
+  https://faculty.blcu.edu.cn/xinghb/zh_CN/article/167473/content/1437.htm
+
+Modified for robox TV on 2026-12-20
+- Grouped uncommented entries by spelling, sorted by descending numeric
+  weight with source order as a tie breaker. Omitted weights from the output.
+- Kept single UTF-16 code units in candidate strings for TV keyboard paging.
+  Retained supplementary characters for converting titles.
+- Chose the most heavily weighted reading for each character, with manual
+  defaults for common ambiguous readings. Added separate local word rules
+  in lib/pinyin.dart for common words, names and titles.

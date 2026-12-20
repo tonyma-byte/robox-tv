@@ -1,0 +1,54 @@
+plugins { id 'com.android.application' version '8.7.3' }
+def signingPath = System.getenv('ROBOX_KEYSTORE')
+def tvAbi = project.findProperty('tvAbi') ?: 'arm64-v8a'
+if (!(tvAbi in ['arm64-v8a', 'armeabi-v7a'])) throw new GradleException("Unsupported ABI $tvAbi")
+def packRoot = "../../build/pack/$tvAbi"
+android {
+    namespace 'tv.robox.app'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'tv.robox.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '0.2.0'
+        ndk { abiFilters tvAbi }
+    }
+    signingConfigs {
+        if (signingPath) {
+            official {
+                storeFile file(signingPath)
+                storePassword System.getenv('ROBOX_STORE_PASSWORD')
+                keyAlias 'robox'
+                keyPassword System.getenv('ROBOX_STORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingPath ? signingConfigs.official : signingConfigs.debug
+        }
+    }
+    sourceSets.main {
+        assets.srcDirs += ["$packRoot/assets"]
+        jniLibs.srcDirs += ["$packRoot/libs"]
+    }
+    androidResources { noCompress += ['otf'] }
+}
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.6.1'
+    implementation files("$packRoot/embedding.jar")
+    implementation 'androidx.lifecycle:lifecycle-common-java8:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.7.0'
+    implementation 'androidx.fragment:fragment:1.7.1'
+    implementation 'androidx.annotation:annotation:1.8.1'
+    implementation 'androidx.tracing:tracing:1.2.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.window:window-java:1.2.0'
+    implementation 'com.getkeepsafe.relinker:relinker:1.4.5'
+    implementation 'androidx.exifinterface:exifinterface:1.4.1'
+}

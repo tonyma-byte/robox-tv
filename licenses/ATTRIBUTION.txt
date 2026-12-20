@@ -1,0 +1,22 @@
+robox TV is adapted from 修狗 TV v1.5.1, licensed under GPL-3.0.
+https://github.com/qfw66/xiugou-tv/tree/v1.5.1
+The logo and shared models, title matching and URL utilities in lib/core
+derive from the desktop project. Android TV navigation, native player integration,
+subscription management and tests were adapted or added in December 2026.
+See LICENSE for the project license.
+
+The Flutter engine and Dart framework include their own notices.
+See Flutter.txt, materialicons_license.txt and flutter_assets/NOTICES.Z in the APK.
+For the RIME Ice character table, see rime-ice-NOTICE.txt and rime-ice-GPL-3.0.txt.
+
+Android dependencies include AndroidX Media3 and AndroidX support libraries,
+ZXing Core and ReLinker, licensed under Apache-2.0. See Apache-2.0.txt.
+https://github.com/androidx/media
+https://github.com/androidx/androidx
+https://github.com/zxing/zxing
+https://github.com/KeepSafe/ReLinker
+
+Optional metadata from TVmaze is provided under CC BY-SA.
+https://www.tvmaze.com/api
+https://creativecommons.org/licenses/by-sa/4.0/
+Poster and still artwork in screenshots belongs to the respective rights holders.

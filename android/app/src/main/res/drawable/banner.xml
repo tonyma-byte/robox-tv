@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <size android:width="160dp" android:height="90dp" />
+            <solid android:color="#080809" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/icon" android:width="33dp" android:height="33dp"
+        android:gravity="left|center_vertical" android:left="24dp" />
+    <item>
+        <vector android:width="160dp" android:height="90dp"
+            android:viewportWidth="320" android:viewportHeight="180">
+            <group android:translateX="123" android:translateY="68">
+                <path android:fillColor="#EB101E"
+                    android:pathData="M0,11H8V16Q11,10 19,11V19Q8,18 8,28V42H0Z" />
+                <path android:fillColor="#EB101E" android:fillType="evenOdd"
+                    android:pathData="M36,10C15,10 15,43 36,43C57,43 57,10 36,10ZM36,17C46,17 46,36 36,36C26,36 26,17 36,17Z" />
+                <path android:fillColor="#EB101E" android:fillType="evenOdd"
+                    android:pathData="M56,0H64V15C74,4 87,12 87,26C87,41 74,49 64,39V42H56ZM71,17C81,17 81,36 71,36C61,36 61,17 71,17Z" />
+                <path android:fillColor="#EB101E" android:fillType="evenOdd"
+                    android:pathData="M106,10C85,10 85,43 106,43C127,43 127,10 106,10ZM106,17C116,17 116,36 106,36C96,36 96,17 106,17Z" />
+                <path android:fillColor="#EB101E"
+                    android:pathData="M122,11H132L138,20L144,11H154L143,26L155,42H145L138,32L131,42H121L133,26Z" />
+            </group>
+        </vector>
+    </item>
+</layer-list>
